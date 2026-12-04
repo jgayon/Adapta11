@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruta Saber &mdash; sin conexion</title>
+<style>
+  /* Pagina de respaldo sin conexion: sin dependencias externas (ni
+     Google Fonts ni styles.css), para que funcione aunque no haya red. */
+  :root{
+    --bg:#fbf7ec; --text:#211f1a; --text-muted:#5b5748;
+    --primary:#1b3a6b; --primary-dark:#12294f; --accent:#0E9488;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141a21; --text:#ede9dd; --text-muted:#a9a493; }
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg); color:var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    padding:24px;
+  }
+  .card{ max-width:360px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .mark{
+    width:64px; height:64px; border-radius:16px;
+    background:linear-gradient(160deg,var(--primary),var(--primary-dark));
+    color:#fbf7ec; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:26px; position:relative;
+  }
+  .mark::after{
+    content:''; position:absolute; top:8px; right:8px; width:10px; height:10px;
+    border-radius:50%; background:var(--accent);
+  }
+  h1{ font-size:19px; margin:4px 0 0; }
+  p{ font-size:14px; color:var(--text-muted); line-height:1.5; margin:0; }
+  button{
+    appearance:none; border:none; border-radius:10px; padding:11px 20px;
+    background:var(--primary); color:#fff; font-size:14px; font-weight:600;
+    cursor:pointer; margin-top:6px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">RS</div>
+    <h1>Sin conexion</h1>
+    <p>No se pudo cargar Ruta Saber porque no hay conexion a internet en este momento. Tu progreso guardado no se pierde: vuelve a intentarlo cuando tengas senal.</p>
+    <button onclick="location.reload()">Reintentar</button>
+  </div>
+</body>
+</html>
